@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #f5f4f0;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eceae3;
+  --color-dark: #1e2226;
+  --color-dark-elevated: #272c31;
+  --color-ink: #1e2226;
+  --color-ink-secondary: #4b5056;
+  --color-ink-muted: #686d73;
+  --color-hairline: #e2e0d8;
+  --color-border-strong: #c7c3b8;
+  --color-border-dark: #353b42;
+  --color-red: #d91419;
+  --color-red-hover: #b00e12;
+  --color-red-deep: #960101;
+  --color-red-soft: #fdecec;
+  --color-wa: #128c4a;
+  --color-wa-hover: #0e713b;
+  --color-wa-soft: #e7f6ee;
+  --color-status-in: #157a42;
+  --color-status-in-soft: #e6f5ec;
+  --color-status-low: #a85808;
+  --color-status-low-soft: #fdf2e4;
+  --color-status-out: #686d73;
+  --color-status-out-soft: #ededeb;
+
+  --font-display: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --font-alt-display: var(--font-outfit), system-ui, -apple-system, sans-serif;
+  --font-alt-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-alt-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --font-gold-display: var(--font-barlow-condensed), var(--font-outfit), system-ui, sans-serif;
+  --font-gold-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #f5f4f0;
+  color: #1e2226;
+  font-family: var(--font-body);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #fdecec;
+  color: #1e2226;
+}
+
+:focus-visible {
+  outline: 2px solid #d91419;
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding-inline: 16px;
+  }
+}
+
+/* Tactile button physics (Emil Kowalski) */
+.abs-btn {
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.abs-btn:active {
+  transform: scale(0.98);
+}
+
+/* Card & Image hover gated to pointer devices */
+.abs-card {
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 180ms var(--ease-out);
+}
+
+.abs-card-img {
+  transition: transform 500ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .abs-card:hover {
+    transform: translateY(-2px);
+    border-color: #c7c3b8;
+  }
+  .abs-card:hover .abs-card-img {
+    transform: scale(1.03);
+  }
+}
+
+/* Drawers & Modals */
+.abs-backdrop {
+  transition: opacity 280ms var(--ease-out);
+}
+
+.abs-drawer {
+  transition: transform 300ms var(--ease-drawer);
+}
+
+.abs-modal-dialog {
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .abs-btn,
+  .abs-card,
+  .abs-card-img,
+  .abs-backdrop,
+  .abs-drawer,
+  .abs-modal-dialog,
+  .alt-card,
+  .alt-card-img,
+  .pro-card,
+  .pro-card-img {
+    transition-duration: 120ms !important;
+  }
+  .abs-card:hover,
+  .abs-card:hover .abs-card-img,
+  .alt-card:hover,
+  .alt-card:hover .alt-card-img,
+  .pro-card:hover,
+  .pro-card:hover .pro-card-img,
+  .abs-btn:active {
+    transform: none !important;
+  }
+}
+
+/* =========================================================
+   ALT STOREFRONT ("ABS TOOL MARKET // BRIGHT RETAIL")
+   ========================================================= */
+
+.alt-shell {
+  background-color: #ffffff;
+  color: #102033;
+  font-family: var(--font-alt-body);
+  overflow-x: clip;
+}
+
+.alt-shell ::selection {
+  background-color: #fff3eb;
+  color: #102033;
+}
+
+.alt-shell :focus-visible {
+  outline: 2px solid #d44408;
+  outline-offset: 2px;
+}
+
+.alt-card {
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 180ms var(--ease-out);
+}
+
+.alt-card-img {
+  transition: transform 420ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .alt-card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+  }
+  .alt-card:hover .alt-card-img {
+    transform: scale(1.035);
+  }
+}
+
+/* =========================================================
+   PRO TRADE HUB ("CLEAN FULL-SCALE WORKSHOP RETAIL")
+   ========================================================= */
+
+.pro-shell {
+  background-color: #f6f7f9;
+  color: #16202a;
+  font-family: var(--font-alt-body);
+  overflow-x: clip;
+}
+
+.pro-shell ::selection {
+  background-color: #fee2e2;
+  color: #16202a;
+}
+
+.pro-shell :focus-visible {
+  outline: 2px solid #d91419;
+  outline-offset: 2px;
+}
+
+.pro-wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (max-width: 640px) {
+  .pro-wrap {
+    padding-inline: 16px;
+  }
+}
+
+.pro-card {
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 180ms var(--ease-out);
+}
+
+.pro-card-img {
+  transition: transform 360ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pro-card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+  }
+  .pro-card:hover .pro-card-img {
+    transform: scale(1.035);
+  }
+}
+
+/* =========================================================
+   ABS NAVY & GOLD STOREFRONT ("/gold/*")
+   ========================================================= */
+
+.gold-shell {
+  background-color: #ffffff;
+  color: #0b1f3a;
+  font-family: var(--font-gold-body);
+  overflow-x: clip;
+}
+
+.gold-shell ::selection {
+  background-color: #f5b301;
+  color: #0b1f3a;
+}
+
+.gold-shell :focus-visible {
+  outline: 2px solid #f5b301;
+  outline-offset: 2px;
+}
+
+.gold-wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (max-width: 640px) {
+  .gold-wrap {
+    padding-inline: 16px;
+  }
+}
+
+.gold-display {
+  font-family: var(--font-gold-display);
+}
+
+.gold-card {
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.gold-card-img {
+  transition: transform 360ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gold-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 14px 32px rgba(11, 31, 58, 0.1);
+  }
+  .gold-card:hover .gold-card-img {
+    transform: scale(1.04);
+  }
+}
+
+@media (min-width: 768px) {
+  .gold-ribbon-center {
+    clip-path: polygon(6% 0, 94% 0, 100% 100%, 0% 100%);
+  }
+  .gold-cta-wedge {
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 0% 100%);
+  }
+}
