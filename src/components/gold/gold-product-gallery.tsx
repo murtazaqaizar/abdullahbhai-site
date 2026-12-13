@@ -89,7 +89,8 @@ export function GoldProductGallery({ images, badge }: GoldProductGalleryProps) {
         <div className="flex items-center justify-between px-1 text-xs text-[#64748b]">
           <span className="inline-flex items-center gap-1.5">
             <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Hover to zoom · Click to enlarge</span>
+            <span className="[@media(hover:none)]:hidden">Hover to zoom · Click to enlarge</span>
+            <span className="hidden [@media(hover:none)]:inline">Tap to enlarge</span>
           </span>
           <span className="font-bold text-[#0b1f3a]">{current.label}</span>
         </div>

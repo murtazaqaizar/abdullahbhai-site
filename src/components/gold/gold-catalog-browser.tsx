@@ -134,7 +134,7 @@ export function GoldCatalogBrowser({ lockedDepartment, lockedBrand }: GoldCatalo
             value={qParam}
             onChange={(e) => updateParams({ q: e.target.value })}
             placeholder="Tool, model, SKU…"
-            className="h-10 w-full rounded-lg border border-[#cbd5e1] bg-[#f8fafc] pr-3 pl-9 text-base text-[#0b1f3a] sm:text-sm"
+            className="h-10 w-full rounded-lg border border-[#cbd5e1] bg-[#f8fafc] pr-3 pl-9 text-base text-[#0b1f3a] placeholder:text-[#64748b] sm:text-sm"
           />
         </div>
       </div>

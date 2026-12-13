@@ -25,7 +25,7 @@ export function GoldProductCard({
       : p.mode === 'sale' && p.savePct
       ? { label: `SAVE ${p.savePct}%`, cls: 'bg-[#d91419] text-white' }
       : p.featured
-      ? { label: 'NEW', cls: 'bg-[#f5b301] text-[#0b1f3a]' }
+      ? { label: 'FEATURED', cls: 'bg-[#f5b301] text-[#0b1f3a]' }
       : null;
 
   const stockInfo =

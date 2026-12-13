@@ -173,9 +173,20 @@ body {
   color: #0b1f3a;
 }
 
+/* Yellow alone is under 2:1 on white, so a navy ring hugs the element and the
+   yellow ring sits outside it: one of the two always stands out (WCAG 2.4.11). */
 .gold-shell :focus-visible {
-  outline: 2px solid #f5b301;
+  outline: 3px solid #f5b301;
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #0b1f3a;
+}
+
+/* No lone word on the last line of a paragraph; headings break evenly. */
+.gold-shell :is(p, li) {
+  text-wrap: pretty;
+}
+.gold-shell :is(h1, h2, h3) {
+  text-wrap: balance;
 }
 
 .gold-wrap {

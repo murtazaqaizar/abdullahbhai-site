@@ -131,7 +131,7 @@ export function GoldHeader() {
                   <div className="gold-display text-lg font-extrabold tracking-wide uppercase">Abdullah Bhai &amp; Sons</div>
                   <div className="mt-0.5 flex items-center gap-1.5">
                     <span className="h-px w-4 bg-[#f5b301]" aria-hidden="true" />
-                    <span className="rounded-sm bg-[#f5b301] px-2 py-0.5 text-[9px] font-extrabold tracking-widest uppercase">
+                    <span className="rounded-sm bg-[#f5b301] px-2 py-0.5 text-[11px] font-extrabold tracking-wider uppercase">
                       Importers &amp; Stockists
                     </span>
                     <span className="h-px w-4 bg-[#f5b301]" aria-hidden="true" />

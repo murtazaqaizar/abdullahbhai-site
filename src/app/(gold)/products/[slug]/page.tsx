@@ -39,7 +39,7 @@ export default async function GoldProductPage({ params }: { params: Promise<{ sl
       : product.mode === 'sale' && product.savePct
       ? { label: `Save ${product.savePct}%`, cls: 'bg-[#d91419] text-white' }
       : product.featured
-      ? { label: 'NEW', cls: 'bg-[#f5b301] text-[#0b1f3a]' }
+      ? { label: 'FEATURED', cls: 'bg-[#f5b301] text-[#0b1f3a]' }
       : null;
 
   return (
