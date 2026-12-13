@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Check } from 'lucide-react';
 import { getDepartmentBySlug } from '@/data/business';
 import { getProductBySlug, getProductDetailData, getRelatedProducts } from '@/data/catalog';
-import { getCatalog } from '@/lib/catalog-source';
+import { getApprovedReviews, getCatalog } from '@/lib/catalog-source';
 import { GoldProductGallery } from '@/components/gold/gold-product-gallery';
 import { GoldPdpBuyBox, GoldRecentlyViewed } from '@/components/gold/gold-pdp-client';
 import { GoldProductReviews } from '@/components/gold/gold-product-reviews';
@@ -29,6 +29,7 @@ export default async function GoldProductPage({ params }: { params: Promise<{ sl
   const deptName = dept?.name ?? 'Workshop Tools';
   const detail = getProductDetailData(product);
   const related = getRelatedProducts(catalog, product, 4);
+  const reviews = await getApprovedReviews(product.code);
 
   const cornerBadge =
     product.mode === 'quote'
@@ -113,7 +114,7 @@ export default async function GoldProductPage({ params }: { params: Promise<{ sl
       </section>
 
       {/* Owner-Moderated Honest Reviews */}
-      <GoldProductReviews product={product} />
+      <GoldProductReviews product={product} reviews={reviews} />
 
       {/* 4-Column Related Workshop Tools */}
       <section className="border-t border-[#e2e8f0] bg-[#f8fafc] py-10">

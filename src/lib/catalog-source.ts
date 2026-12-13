@@ -23,3 +23,26 @@ export const getCatalog = cache(async (): Promise<Product[]> => {
   const data = (await res.json()) as { products: Product[] };
   return data.products;
 });
+
+export type PublicReview = {
+  id: string;
+  author: string;
+  city: string;
+  rating: number;
+  title: string;
+  body: string;
+  verified: boolean;
+  createdAt: string;
+};
+
+/** Reviews the shop has published in the inventory software. A product page still shows if this fails. */
+export async function getApprovedReviews(code: string): Promise<PublicReview[]> {
+  try {
+    const res = await inventoryFetch(`/api/storefront/reviews?code=${encodeURIComponent(code)}`);
+    if (!res.ok) return [];
+    return ((await res.json()) as { reviews: PublicReview[] }).reviews;
+  } catch (e) {
+    console.error('reviews unavailable', e);
+    return [];
+  }
+}
