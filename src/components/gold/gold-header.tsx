@@ -17,7 +17,8 @@ import {
   X,
 } from 'lucide-react';
 import { BRANDS, BUSINESS, DEPARTMENTS, formatPkr, waLink } from '@/data/business';
-import { CATALOG, filterCatalog } from '@/data/catalog';
+import { filterCatalog } from '@/data/catalog';
+import { useCatalog } from '@/context/catalog-context';
 import { useStore } from '@/context/store-context';
 
 // Departments shown directly in the navy bar; the rest live in the "All Departments" menu.
@@ -25,6 +26,7 @@ const BAR_DEPARTMENTS = ['cordless-tools', 'power-tools', 'hand-tools', 'tool-se
 
 export function GoldHeader() {
   const router = useRouter();
+  const CATALOG = useCatalog();
   const pathname = usePathname();
   const { cartCount, cartSubtotalPkr, shortlist, openDrawer, openPickupDrawer, addToCart } = useStore();
 
@@ -70,12 +72,12 @@ export function GoldHeader() {
   const predictive = useMemo(() => {
     const q = searchTerm.trim();
     if (!q) return { products: [], brands: [], depts: [] };
-    const products = filterCatalog({ q, dept: searchDept, sort: 'featured' }).slice(0, 6);
+    const products = filterCatalog(CATALOG, { q, dept: searchDept, sort: 'featured' }).slice(0, 6);
     const ql = q.toLowerCase();
     const brands = BRANDS.filter((b) => b.name.toLowerCase().includes(ql));
     const depts = DEPARTMENTS.filter((d) => d.name.toLowerCase().includes(ql));
     return { products, brands, depts };
-  }, [searchTerm, searchDept]);
+  }, [CATALOG, searchTerm, searchDept]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();

@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { LayoutGrid, List, Search, SlidersHorizontal, X } from 'lucide-react';
 import { BRANDS, BrandName, DEPARTMENTS, DepartmentSlug } from '@/data/business';
 import { AvailabilityFilter, SortOption, filterCatalog } from '@/data/catalog';
+import { useCatalog } from '@/context/catalog-context';
 import { GoldProductCard } from './gold-product-card';
 
 interface GoldCatalogBrowserProps {
@@ -37,6 +38,7 @@ const PRICE_PRESETS: Array<{ label: string; min: string; max: string }> = [
 
 export function GoldCatalogBrowser({ lockedDepartment, lockedBrand }: GoldCatalogBrowserProps) {
   const router = useRouter();
+  const catalog = useCatalog();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -106,7 +108,7 @@ export function GoldCatalogBrowser({ lockedDepartment, lockedBrand }: GoldCatalo
 
   const results = useMemo(
     () =>
-      filterCatalog({
+      filterCatalog(catalog, {
         q: qParam,
         dept: deptParam,
         brands: brandsParam,
@@ -115,7 +117,7 @@ export function GoldCatalogBrowser({ lockedDepartment, lockedBrand }: GoldCatalo
         maxPrice,
         sort: sortParam,
       }),
-    [qParam, deptParam, brandsParam, availParam, minPrice, maxPrice, sortParam]
+    [catalog, qParam, deptParam, brandsParam, availParam, minPrice, maxPrice, sortParam]
   );
 
   const filterSidebarContent = (

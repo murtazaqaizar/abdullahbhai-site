@@ -44,15 +44,6 @@ export default async function GoldDepartmentPage({ params }: { params: Promise<{
             </h1>
             <p className="mt-1 text-sm text-[#cbd5e1]">{dept.description}</p>
           </div>
-
-          <div className="flex gap-2 text-xs">
-            <Link
-              href={`/pro/departments/${dept.slug}`}
-              className="rounded-md border border-white/25 px-3 py-1.5 font-semibold text-white hover:bg-white/10"
-            >
-              Pro View →
-            </Link>
-          </div>
         </div>
       </section>
 

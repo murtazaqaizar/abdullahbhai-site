@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Banknote, Landmark, Loader2, Store, Truck } from 'lucide-react';
 import { BUSINESS, formatPkr } from '@/data/business';
 import { useStore } from '@/context/store-context';
-import { type Fulfilment, type PaymentMethod, normalisePkPhone, orderGateway } from '@/lib/orders';
+import { type Fulfilment, OrderPlacementError, type PaymentMethod, normalisePkPhone, orderGateway } from '@/lib/orders';
 import { GoldOrderSummary } from './gold-order-parts';
 
 type Errors = Partial<Record<'name' | 'phone' | 'city' | 'address' | 'form', string>>;
@@ -147,9 +147,14 @@ export function GoldCheckout() {
       clearCart();
       setCartNote('');
       router.push(`/orders/confirmation?ref=${encodeURIComponent(order.ref)}`);
-    } catch {
+    } catch (err) {
       setSubmitting(false);
-      setErrors({ form: 'The order could not be saved. Please try again, or send it to us on WhatsApp.' });
+      setErrors({
+        form:
+          err instanceof OrderPlacementError
+            ? err.message
+            : 'The order could not be saved. Please try again, or send it to us on WhatsApp.',
+      });
     }
   };
 

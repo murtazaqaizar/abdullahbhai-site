@@ -1,8 +1,8 @@
 /**
  * Online orders: types, totals and the storage gateway.
  *
- * The storefront talks only to `orderGateway`. In this prototype it keeps orders in the
- * browser (localStorage). The two production sites swap it out:
+ * The storefront talks only to `orderGateway`. This is the CONNECTED site: it uses
+ * `connectedOrderGateway` (below). The browser gateway stays for reference. The sites:
  *  - connected site: POST to the inventory clone's storefront API (order lands in its Online Orders queue)
  *  - standalone site: POST to its own /api/orders backed by its own Supabase database
  * No payment is taken online: COD, bank transfer or pay at pickup, confirmed on WhatsApp.
@@ -176,4 +176,60 @@ export const browserOrderGateway: OrderGateway = {
   },
 };
 
-export const orderGateway: OrderGateway = browserOrderGateway;
+/**
+ * Connected site: orders go to this site's /api/orders, which passes them to the
+ * inventory software with the private key. The inventory recomputes every price.
+ * The confirmation page reads the order just placed from this tab's sessionStorage,
+ * so an order can never be opened by its reference alone.
+ */
+const PLACED_KEY = 'abs_placed_orders_v1';
+
+function rememberPlaced(order: Order) {
+  try {
+    const list = JSON.parse(window.sessionStorage.getItem(PLACED_KEY) ?? '[]') as Order[];
+    window.sessionStorage.setItem(PLACED_KEY, JSON.stringify([order, ...list.filter((o) => o.ref !== order.ref)].slice(0, 5)));
+  } catch {
+    /* private mode: the confirmation page falls back to order lookup */
+  }
+}
+
+export class OrderPlacementError extends Error {}
+
+export const connectedOrderGateway: OrderGateway = {
+  async place(input) {
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        customer: input.customer,
+        fulfilment: input.fulfilment,
+        payment: input.payment,
+        note: input.note,
+        items: input.items.map(({ product, qty }) => ({ code: product.code, qty })),
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as { order?: Order; error?: string };
+    if (!res.ok || !data.order) throw new OrderPlacementError(data.error ?? 'Could not place the order. Please try again or order on WhatsApp.');
+    rememberPlaced(data.order);
+    return data.order;
+  },
+  async lookup(ref, phone) {
+    const res = await fetch('/api/orders/lookup', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ ref, phone }),
+    });
+    const data = (await res.json().catch(() => ({}))) as { order?: Order | null };
+    return data.order ?? null;
+  },
+  async get(ref) {
+    try {
+      const list = JSON.parse(window.sessionStorage.getItem(PLACED_KEY) ?? '[]') as Order[];
+      return list.find((o) => o.ref === ref) ?? null;
+    } catch {
+      return null;
+    }
+  },
+};
+
+export const orderGateway: OrderGateway = connectedOrderGateway;

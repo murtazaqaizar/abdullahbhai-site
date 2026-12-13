@@ -9,6 +9,8 @@ import {
 } from 'next/font/google';
 import './globals.css';
 import { StoreProvider } from '@/context/store-context';
+import { CatalogProvider } from '@/context/catalog-context';
+import { getCatalog } from '@/lib/catalog-source';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -56,18 +58,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const catalog = await getCatalog();
   return (
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${outfit.variable} ${inter.variable} ${barlowCondensed.variable}`}
     >
       <body className="min-h-screen antialiased">
-        <StoreProvider>{children}</StoreProvider>
+        <CatalogProvider products={catalog}>
+          <StoreProvider>{children}</StoreProvider>
+        </CatalogProvider>
       </body>
     </html>
   );

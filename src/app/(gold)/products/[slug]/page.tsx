@@ -2,19 +2,16 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Check } from 'lucide-react';
 import { getDepartmentBySlug } from '@/data/business';
-import { CATALOG, getProductBySlug, getProductDetailData, getRelatedProducts } from '@/data/catalog';
+import { getProductBySlug, getProductDetailData, getRelatedProducts } from '@/data/catalog';
+import { getCatalog } from '@/lib/catalog-source';
 import { GoldProductGallery } from '@/components/gold/gold-product-gallery';
 import { GoldPdpBuyBox, GoldRecentlyViewed } from '@/components/gold/gold-pdp-client';
 import { GoldProductReviews } from '@/components/gold/gold-product-reviews';
 import { GoldProductCard } from '@/components/gold/gold-product-card';
 
-export function generateStaticParams() {
-  return CATALOG.map((p) => ({ slug: p.slug }));
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = getProductBySlug(await getCatalog(), slug);
   if (!product) return { title: 'Product Not Found | Abdullah Bhai & Sons' };
   return {
     title: `${product.brand} ${product.name} (${product.model}) | Abdullah Bhai & Sons`,
@@ -24,13 +21,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function GoldProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const catalog = await getCatalog();
+  const product = getProductBySlug(catalog, slug);
   if (!product) notFound();
 
   const dept = getDepartmentBySlug(product.departmentSlug);
   const deptName = dept?.name ?? 'Workshop Tools';
   const detail = getProductDetailData(product);
-  const related = getRelatedProducts(product, 4);
+  const related = getRelatedProducts(catalog, product, 4);
 
   const cornerBadge =
     product.mode === 'quote'
@@ -63,15 +61,6 @@ export default async function GoldProductPage({ params }: { params: Promise<{ sl
             <span>/</span>
             <span className="font-bold text-[#0b1f3a]">{product.model}</span>
           </nav>
-
-          <div className="flex gap-2 text-xs">
-            <Link
-              href={`/pro/products/${product.slug}`}
-              className="rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1 font-semibold text-[#0b1f3a] hover:border-[#0b1f3a]"
-            >
-              Pro View →
-            </Link>
-          </div>
         </div>
       </section>
 

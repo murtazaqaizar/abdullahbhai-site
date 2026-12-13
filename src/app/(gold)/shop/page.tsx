@@ -1,14 +1,15 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { GoldCatalogBrowser } from '@/components/gold/gold-catalog-browser';
-import { CATALOG } from '@/data/catalog';
+import { getCatalog } from '@/lib/catalog-source';
 
 export const metadata = {
   title: 'All Power & Hand Tools | Abdullah Bhai & Sons',
   description: 'Explore genuine INGCO, FIXTEC, TOTAL, and WADFOW tools at Abdullah Bhai & Sons, Bank Arcade, Serai Road, Karachi.',
 };
 
-export default function GoldShopPage() {
+export default async function GoldShopPage() {
+  const CATALOG = await getCatalog();
   return (
     <>
       <section className="border-b border-[#e2e8f0] bg-[#0b1f3a] py-7 text-white">

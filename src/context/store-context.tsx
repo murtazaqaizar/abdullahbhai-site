@@ -1,7 +1,8 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { CATALOG, Product } from '@/data/catalog';
+import type { Product } from '@/data/catalog';
+import { useCatalog } from '@/context/catalog-context';
 
 export interface CustomerReview {
   id: string;
@@ -125,9 +126,10 @@ interface StoreContextValue {
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
-const PRODUCT_BY_CODE = new Map<string, Product>(CATALOG.map((p) => [p.code, p]));
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
+  const catalog = useCatalog();
+  const productByCode = useMemo(() => new Map<string, Product>(catalog.map((p) => [p.code, p])), [catalog]);
   const persisted = useSyncExternalStore(subscribe, readSnapshot, () => EMPTY_PERSISTED);
 
   const [activeDrawer, setActiveDrawer] = useState<'cart' | 'shortlist' | 'pickup' | null>(null);
@@ -160,7 +162,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const addToCart = useCallback(
     (code: string, qty = 1) => {
-      const p = PRODUCT_BY_CODE.get(code);
+      const p = productByCode.get(code);
       if (!p || (p.mode !== 'retail' && p.mode !== 'sale')) return;
       writeSnapshot((prev) => ({
         ...prev,
@@ -170,7 +172,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setActiveDrawer('cart');
       showToast(`Added ${p.brand} ${p.model} to Cart`);
     },
-    [showToast]
+    [productByCode, showToast]
   );
 
   const setCartQty = useCallback((code: string, qty: number) => {
@@ -196,7 +198,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const toggleShortlist = useCallback(
     (code: string) => {
-      const p = PRODUCT_BY_CODE.get(code);
+      const p = productByCode.get(code);
       let added = false;
       writeSnapshot((prev) => {
         const exists = prev.shortlist.includes(code);
@@ -214,7 +216,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         showToast(added ? `Saved ${p.brand} ${p.model} to Shortlist` : `Removed ${p.model} from Shortlist`);
       }
     },
-    [showToast]
+    [productByCode, showToast]
   );
 
   const setShortlistQty = useCallback((code: string, qty: number) => {
@@ -241,13 +243,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const recordRecentProduct = useCallback((code: string) => {
-    if (!PRODUCT_BY_CODE.has(code)) return;
+    if (!productByCode.has(code)) return;
     writeSnapshot((prev) => {
       if (prev.recentCodes[0] === code) return prev;
       const next = [code, ...prev.recentCodes.filter((c) => c !== code)].slice(0, 6);
       return { ...prev, recentCodes: next };
     });
-  }, []);
+  }, [productByCode]);
 
   const getReviewsForProduct = useCallback(
     (code: string) => persisted.reviewsByCode[code] ?? [],
@@ -279,11 +281,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const cartItems = useMemo(() => {
     const items: Array<{ product: Product; qty: number }> = [];
     for (const [code, qty] of Object.entries(persisted.cart)) {
-      const product = PRODUCT_BY_CODE.get(code);
+      const product = productByCode.get(code);
       if (product && qty > 0) items.push({ product, qty });
     }
     return items;
-  }, [persisted.cart]);
+  }, [persisted.cart, productByCode]);
 
   const cartCount = useMemo(() => cartItems.reduce((sum, item) => sum + item.qty, 0), [cartItems]);
   const cartSubtotalPkr = useMemo(
@@ -295,27 +297,27 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     () =>
       persisted.shortlist
         .map((code) => {
-          const product = PRODUCT_BY_CODE.get(code);
+          const product = productByCode.get(code);
           if (!product) return null;
           return { product, qty: Math.max(1, persisted.shortlistQty[code] ?? 1) };
         })
         .filter((x): x is { product: Product; qty: number } => Boolean(x)),
-    [persisted.shortlist, persisted.shortlistQty]
+    [persisted.shortlist, persisted.shortlistQty, productByCode]
   );
 
   const recentProducts = useMemo(
-    () => persisted.recentCodes.map((c) => PRODUCT_BY_CODE.get(c)).filter((p): p is Product => Boolean(p)),
-    [persisted.recentCodes]
+    () => persisted.recentCodes.map((c) => productByCode.get(c)).filter((p): p is Product => Boolean(p)),
+    [persisted.recentCodes, productByCode]
   );
 
   const quickViewProduct = useMemo(
-    () => (quickViewCode ? PRODUCT_BY_CODE.get(quickViewCode) ?? null : null),
-    [quickViewCode]
+    () => (quickViewCode ? productByCode.get(quickViewCode) ?? null : null),
+    [quickViewCode, productByCode]
   );
 
   const pickupProduct = useMemo(
-    () => (pickupCode ? PRODUCT_BY_CODE.get(pickupCode) ?? null : null),
-    [pickupCode]
+    () => (pickupCode ? productByCode.get(pickupCode) ?? null : null),
+    [pickupCode, productByCode]
   );
 
   const value: StoreContextValue = {

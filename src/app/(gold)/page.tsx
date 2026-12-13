@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { ArrowRight, Banknote, Headphones, MessageCircle, ShieldCheck, Truck } from 'lucide-react';
 import { BUSINESS, DEPARTMENTS, formatPkr, waLink } from '@/data/business';
-import { CATALOG } from '@/data/catalog';
+import { getCatalog } from '@/lib/catalog-source';
 import { GoldFeaturedSection, GoldHeroProduct, GoldPickupTrigger } from '@/components/gold/gold-home-featured';
 import { GoldProductCard } from '@/components/gold/gold-product-card';
 
-export default function GoldHomePage() {
+export default async function GoldHomePage() {
+  const CATALOG = await getCatalog();
   const featuredSkus = [
     'PRD-0234',
     'PRD-0007',
