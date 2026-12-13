@@ -1,11 +1,11 @@
 {
-  "name": "abdullah-site",
+  "name": "abs-store-connected",
   "version": "0.2.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3044",
+    "dev": "next dev -p 3046",
     "build": "next build",
-    "start": "next start -p 3044",
+    "start": "next start -p 3046",
     "lint": "eslint"
   },
   "dependencies": {

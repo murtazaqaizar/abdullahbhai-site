@@ -2,10 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "abdullah-site",
+      "name": "abs-store-connected",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
-      "port": 3044
+      "port": 3046
     }
   ]
 }
