@@ -11,12 +11,12 @@ export function GoldWaFab() {
 
   const pageContext =
     pathname === '/'
-      ? 'ABS Navy & Gold Storefront'
+      ? 'the home page'
       : pathname === '/shop'
-      ? 'Tool Catalog'
+      ? 'the tool catalogue'
       : pathname.startsWith('/products/')
-      ? `Tool Page (${pathname.replace('/products/', '')})`
-      : pathname;
+      ? `the product page ${pathname.replace('/products/', '')}`
+      : `the page ${pathname}`;
 
   const msg = `Assalam o Alaikum, I am viewing ${pageContext} on Abdullah Bhai & Sons and need assistance.`;
 
