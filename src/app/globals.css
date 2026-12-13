@@ -144,115 +144,16 @@ body {
   .abs-backdrop,
   .abs-drawer,
   .abs-modal-dialog,
-  .alt-card,
-  .alt-card-img,
-  .pro-card,
-  .pro-card-img {
+  .gold-card,
+  .gold-card-img {
     transition-duration: 120ms !important;
   }
   .abs-card:hover,
   .abs-card:hover .abs-card-img,
-  .alt-card:hover,
-  .alt-card:hover .alt-card-img,
-  .pro-card:hover,
-  .pro-card:hover .pro-card-img,
+  .gold-card:hover,
+  .gold-card:hover .gold-card-img,
   .abs-btn:active {
     transform: none !important;
-  }
-}
-
-/* =========================================================
-   ALT STOREFRONT ("ABS TOOL MARKET // BRIGHT RETAIL")
-   ========================================================= */
-
-.alt-shell {
-  background-color: #ffffff;
-  color: #102033;
-  font-family: var(--font-alt-body);
-  overflow-x: clip;
-}
-
-.alt-shell ::selection {
-  background-color: #fff3eb;
-  color: #102033;
-}
-
-.alt-shell :focus-visible {
-  outline: 2px solid #d44408;
-  outline-offset: 2px;
-}
-
-.alt-card {
-  transition:
-    transform 180ms var(--ease-out),
-    border-color 180ms var(--ease-out);
-}
-
-.alt-card-img {
-  transition: transform 420ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .alt-card:hover {
-    transform: translateY(-2px);
-    border-color: #cbd5e1;
-  }
-  .alt-card:hover .alt-card-img {
-    transform: scale(1.035);
-  }
-}
-
-/* =========================================================
-   PRO TRADE HUB ("CLEAN FULL-SCALE WORKSHOP RETAIL")
-   ========================================================= */
-
-.pro-shell {
-  background-color: #f6f7f9;
-  color: #16202a;
-  font-family: var(--font-alt-body);
-  overflow-x: clip;
-}
-
-.pro-shell ::selection {
-  background-color: #fee2e2;
-  color: #16202a;
-}
-
-.pro-shell :focus-visible {
-  outline: 2px solid #d91419;
-  outline-offset: 2px;
-}
-
-.pro-wrap {
-  width: 100%;
-  max-width: 1320px;
-  margin-inline: auto;
-  padding-inline: 20px;
-}
-
-@media (max-width: 640px) {
-  .pro-wrap {
-    padding-inline: 16px;
-  }
-}
-
-.pro-card {
-  transition:
-    transform 180ms var(--ease-out),
-    border-color 180ms var(--ease-out);
-}
-
-.pro-card-img {
-  transition: transform 360ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .pro-card:hover {
-    transform: translateY(-2px);
-    border-color: #cbd5e1;
-  }
-  .pro-card:hover .pro-card-img {
-    transform: scale(1.035);
   }
 }
 
@@ -292,6 +193,30 @@ body {
 
 .gold-display {
   font-family: var(--font-gold-display);
+}
+
+/* Header dropdowns: open from the trigger corner, occasional use -> 180ms ease-out */
+.gold-pop {
+  transform-origin: top left;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-pop {
+    @starting-style {
+      transform: none;
+    }
+  }
+}
+
+html:has(.gold-shell) {
+  scroll-padding-block-start: 168px;
 }
 
 .gold-card {

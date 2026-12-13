@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { ArrowRight, Banknote, Headphones, MessageCircle, ShieldCheck, Truck } from 'lucide-react';
 import { BUSINESS, DEPARTMENTS, formatPkr, waLink } from '@/data/business';
 import { CATALOG } from '@/data/catalog';
-import { GoldFeaturedSection, GoldPickupTrigger } from '@/components/gold/gold-home-featured';
+import { GoldFeaturedSection, GoldHeroProduct, GoldPickupTrigger } from '@/components/gold/gold-home-featured';
+import { GoldProductCard } from '@/components/gold/gold-product-card';
 
 export default function GoldHomePage() {
   const featuredSkus = [
@@ -20,6 +21,13 @@ export default function GoldHomePage() {
 
   const saleProducts = CATALOG.filter((p) => p.mode === 'sale');
   const quoteProducts = CATALOG.filter((p) => p.mode === 'quote');
+  const flagship = CATALOG.find((p) => p.code === 'PRD-0381') ?? featuredSkus[0];
+  const everydayGear = CATALOG.filter(
+    (p) =>
+      ['hand-tools', 'tool-sets-kits', 'measuring-layout'].includes(p.departmentSlug) &&
+      !featuredSkus.some((f) => f.code === p.code) &&
+      (p.mode === 'retail' || p.mode === 'sale')
+  ).slice(0, 4);
 
   return (
     <>
@@ -88,38 +96,9 @@ export default function GoldHomePage() {
               </div>
             </div>
 
-            {/* Right-Aligned Authorized Brand Callout Plaques */}
-            <div className="hidden flex-col items-end justify-center gap-3 lg:flex">
-              <Link
-                href="/brands/ingco"
-                className="w-56 rounded-lg bg-[#f5b301] px-4 py-3 text-left text-[#0b1f3a] shadow-xl transition-transform hover:-translate-y-0.5"
-              >
-                <div className="gold-display text-2xl font-extrabold tracking-wide uppercase">INGCO</div>
-                <div className="text-[11px] font-bold">Make The World In Your Hands →</div>
-              </Link>
-
-              <Link
-                href="/brands/fixtec"
-                className="w-56 rounded-lg bg-[#0b1f3a]/90 border border-white/15 px-4 py-3 text-left text-white shadow-xl backdrop-blur-sm transition-transform hover:-translate-y-0.5"
-              >
-                <div className="gold-display text-2xl font-extrabold tracking-wide text-[#38bdf8] uppercase">FIXTEC</div>
-                <div className="text-[11px] font-semibold text-white/90">Better Tool, Better Life →</div>
-              </Link>
-
-              <div className="flex w-56 gap-2">
-                <Link
-                  href="/brands/total"
-                  className="flex-1 rounded-md border border-white/20 bg-[#0b1f3a]/85 py-2 text-center text-xs font-extrabold text-white hover:border-[#f5b301]"
-                >
-                  TOTAL
-                </Link>
-                <Link
-                  href="/brands/wadfow"
-                  className="flex-1 rounded-md border border-white/20 bg-[#0b1f3a]/85 py-2 text-center text-xs font-extrabold text-white hover:border-[#f5b301]"
-                >
-                  WADFOW
-                </Link>
-              </div>
+            {/* Flagship product with price, ported from Pro's hero (static, no slider) */}
+            <div className="hidden justify-end lg:flex">
+              <GoldHeroProduct product={flagship} />
             </div>
           </div>
         </div>
@@ -164,15 +143,8 @@ export default function GoldHomePage() {
         </div>
       </section>
 
-      {/* 3. Featured Products 4-Column Shelf */}
-      <GoldFeaturedSection
-        featuredProducts={featuredSkus}
-        saleProducts={saleProducts}
-        quoteProducts={quoteProducts}
-      />
-
       {/* 4. Reference 4-Column Trust Guarantee Card Bar */}
-      <section className="pb-12" aria-label="Workshop guarantees">
+      <section className="py-8" aria-label="Workshop guarantees">
         <div className="gold-wrap">
           <div className="grid grid-cols-1 divide-y divide-[#e2e8f0] rounded-2xl border border-[#e2e8f0] bg-[#f8fafc] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
             <div className="flex items-center gap-4 p-5">
@@ -214,6 +186,33 @@ export default function GoldHomePage() {
                 <div className="text-xs text-[#475569]">Serai Road &amp; WhatsApp Help</div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Featured Products 4-Column Shelf */}
+      <GoldFeaturedSection
+        featuredProducts={featuredSkus}
+        saleProducts={saleProducts}
+        quoteProducts={quoteProducts}
+      />
+
+      {/* Everyday workshop shelf (ported from Pro) */}
+      <section className="pb-12" aria-labelledby="gold-everyday-heading">
+        <div className="gold-wrap">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <h2 id="gold-everyday-heading" className="gold-display text-2xl font-extrabold tracking-wide uppercase sm:text-3xl">
+              Hand tools, kits and measuring
+            </h2>
+            <Link href="/departments/hand-tools" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0b1f3a] underline decoration-[#f5b301] decoration-2 underline-offset-4 hover:underline hover:decoration-[#f5b301] hover:decoration-2 hover:underline-offset-4">
+              All hand tools
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {everydayGear.map((p) => (
+              <GoldProductCard key={p.code} product={p} view="grid" />
+            ))}
           </div>
         </div>
       </section>

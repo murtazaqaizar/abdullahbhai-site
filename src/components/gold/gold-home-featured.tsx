@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { MapPin } from 'lucide-react';
+import { MapPin, ShoppingCart } from 'lucide-react';
+import { formatPkr } from '@/data/business';
 import { Product } from '@/data/catalog';
 import { useStore } from '@/context/store-context';
 import { GoldProductCard } from './gold-product-card';
@@ -86,7 +87,7 @@ export function GoldFeaturedSection({
                 ? '/shop?availability=quote'
                 : '/shop'
             }
-            className="text-sm font-bold text-[#0b1f3a] hover:text-[#b47f00]"
+            className="text-sm font-bold text-[#0b1f3a] hover:underline hover:decoration-[#f5b301] hover:decoration-2 hover:underline-offset-4"
           >
             View All Catalog →
           </Link>
@@ -113,5 +114,43 @@ export function GoldPickupTrigger() {
       <MapPin className="h-4 w-4 text-[#f5b301]" aria-hidden="true" />
       <span>Counter Pickup Info</span>
     </button>
+  );
+}
+
+/** Hero plate: one real flagship product with its price and a direct Add to cart (ported from Pro's hero, without the slider). */
+export function GoldHeroProduct({ product: p }: { product: Product }) {
+  const { addToCart } = useStore();
+  const buyable = p.mode === 'retail' || p.mode === 'sale';
+  return (
+    <div className="w-full max-w-[340px] overflow-hidden rounded-2xl bg-white text-[#0b1f3a] shadow-[0_24px_48px_rgba(0,0,0,0.35)]">
+      <Link href={`/products/${p.slug}`} className="block aspect-[4/3] overflow-hidden bg-[#f8fafc]">
+        <img src={p.img} alt={p.alt} className="gold-card-img h-full w-full object-cover" />
+      </Link>
+      <div className="p-5">
+        <div className="flex items-center justify-between text-xs">
+          <span className="rounded bg-[#0b1f3a] px-2 py-0.5 font-bold text-[#f5b301]">{p.brand}</span>
+          <span className="font-[family-name:var(--font-mono)] text-[#475569]">{p.model}</span>
+        </div>
+        <Link href={`/products/${p.slug}`} className="mt-2 block text-base leading-snug font-extrabold hover:underline hover:decoration-[#f5b301] hover:decoration-2 hover:underline-offset-4">
+          {p.name}
+        </Link>
+        <div className="mt-3 flex items-baseline gap-2">
+          <span className="tabular text-2xl font-extrabold">{p.pricePkr ? formatPkr(p.pricePkr) : 'Price on request'}</span>
+          {p.compareAtPkr ? (
+            <span className="tabular text-sm text-[#64748b] line-through">{formatPkr(p.compareAtPkr)}</span>
+          ) : null}
+        </div>
+        {buyable ? (
+          <button
+            type="button"
+            onClick={() => addToCart(p.code, 1)}
+            className="abs-btn mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#f5b301] text-sm font-extrabold hover:bg-[#e0a200]"
+          >
+            <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+            <span>Add to cart</span>
+          </button>
+        ) : null}
+      </div>
+    </div>
   );
 }

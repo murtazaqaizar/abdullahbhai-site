@@ -67,7 +67,7 @@ export function GoldProductCard({
 
             <Link
               href={`/products/${p.slug}`}
-              className="mt-1.5 block text-base font-extrabold leading-snug text-[#0b1f3a] hover:text-[#b47f00]"
+              className="mt-1.5 block text-base font-extrabold leading-snug text-[#0b1f3a] hover:underline hover:decoration-[#f5b301] hover:decoration-2 hover:underline-offset-4"
             >
               {p.name}
             </Link>
@@ -106,34 +106,36 @@ export function GoldProductCard({
               <Eye className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            <Link
-              href={`/products/${p.slug}`}
-              className="abs-btn inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#f5b301] px-4 text-sm font-bold text-[#0b1f3a] hover:bg-[#e0a200]"
-            >
-              <span>View Details</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-
             {p.mode === 'retail' || p.mode === 'sale' ? (
               <button
                 type="button"
                 onClick={() => addToCart(p.code, 1)}
-                aria-label={`Add ${p.name} to cart`}
-                className="abs-btn inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#0b1f3a] px-3.5 text-sm font-semibold text-white hover:bg-[#152d4e]"
+                className="abs-btn inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#f5b301] px-4 text-sm font-extrabold text-[#0b1f3a] hover:bg-[#e0a200]"
               >
                 <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+                <span>Add to cart</span>
               </button>
             ) : (
               <a
                 href={waLink(waMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={p.mode === 'quote' ? `Quote ${p.name} on WhatsApp` : `Inquire restock for ${p.name}`}
-                className="abs-btn inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#15803d] px-3.5 text-sm font-semibold text-white hover:bg-[#166534]"
+                className={`abs-btn inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-sm font-bold text-white ${
+                  p.mode === 'quote' ? 'bg-[#15803d] hover:bg-[#166534]' : 'bg-[#0b1f3a] hover:bg-[#152d4e]'
+                }`}
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>{p.mode === 'quote' ? 'Request a quote' : 'Ask about restock'}</span>
               </a>
             )}
+
+            <Link
+              href={`/products/${p.slug}`}
+              aria-label={`View details of ${p.name}`}
+              className="abs-btn inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#cbd5e1] bg-white text-[#0b1f3a] hover:border-[#0b1f3a]"
+            >
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
 
             <button
               type="button"
@@ -207,7 +209,7 @@ export function GoldProductCard({
         {/* Bold Reference Title + Tagline Spec */}
         <Link
           href={`/products/${p.slug}`}
-          className="line-clamp-2 min-h-[2.6rem] text-[15px] font-extrabold leading-snug text-[#0b1f3a] hover:text-[#b47f00]"
+          className="line-clamp-2 min-h-[2.6rem] text-[15px] font-extrabold leading-snug text-[#0b1f3a] hover:underline hover:decoration-[#f5b301] hover:decoration-2 hover:underline-offset-4"
         >
           {p.name}
         </Link>
@@ -245,34 +247,36 @@ export function GoldProductCard({
         </div>
 
         <div className="flex items-center gap-2">
-          <Link
-            href={`/products/${p.slug}`}
-            className="abs-btn inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#f5b301] px-3 text-sm font-bold text-[#0b1f3a] hover:bg-[#e0a200]"
-          >
-            <span>View Details</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-
           {p.mode === 'retail' || p.mode === 'sale' ? (
             <button
               type="button"
               onClick={() => addToCart(p.code, 1)}
-              aria-label={`Add ${p.name} to Cart`}
-              className="abs-btn inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0b1f3a] text-white hover:bg-[#152d4e]"
+              className="abs-btn inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#f5b301] px-3 text-sm font-extrabold text-[#0b1f3a] hover:bg-[#e0a200]"
             >
               <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+              <span>Add to cart</span>
             </button>
           ) : (
             <a
               href={waLink(waMsg)}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={p.mode === 'quote' ? `Quote ${p.name} on WhatsApp` : `Inquire restock for ${p.name}`}
-              className="abs-btn inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#15803d] text-white hover:bg-[#166534]"
+              className={`abs-btn inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-bold text-white ${
+                p.mode === 'quote' ? 'bg-[#15803d] hover:bg-[#166534]' : 'bg-[#0b1f3a] hover:bg-[#152d4e]'
+              }`}
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>{p.mode === 'quote' ? 'Request a quote' : 'Ask about restock'}</span>
             </a>
           )}
+
+          <Link
+            href={`/products/${p.slug}`}
+            aria-label={`View details of ${p.name}`}
+            className="abs-btn inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#cbd5e1] bg-white text-[#0b1f3a] hover:border-[#0b1f3a]"
+          >
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </article>

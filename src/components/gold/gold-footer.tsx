@@ -19,14 +19,6 @@ export function GoldFooter() {
             <p className="mt-2.5 text-xs text-[#94a3b8]">
               Interactive Prototype · Demo PKR Prices · Cash on Delivery, Bank IBFT &amp; WhatsApp Orders
             </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Link
-                href="/pro"
-                className="rounded-md border border-white/25 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/10"
-              >
-                Switch to Pro Storefront →
-              </Link>
-            </div>
           </div>
 
           <div>
@@ -77,6 +69,15 @@ export function GoldFooter() {
               <li className="font-bold text-white">{BUSINESS.phone}</li>
               <li>{BUSINESS.email}</li>
               <li className="text-xs text-[#94a3b8]">Hours (Placeholder): {BUSINESS.hoursPlaceholder}</li>
+              <li className="pt-1">
+                <Link href="/visit" className="hover:text-white">Visit and contact</Link>
+              </li>
+              <li>
+                <Link href="/orders/lookup" className="hover:text-white">Track an order</Link>
+              </li>
+              <li>
+                <Link href="/warranty-returns" className="hover:text-white">Warranty and returns</Link>
+              </li>
               <li className="pt-1">
                 <a
                   href={waLink('Assalam o Alaikum, I would like workshop counter info or directions.')}

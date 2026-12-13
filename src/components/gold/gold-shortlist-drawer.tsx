@@ -84,7 +84,7 @@ export function GoldShortlistDrawer() {
                     <Link
                       href={`/products/${p.slug}`}
                       onClick={closeDrawer}
-                      className="block truncate text-sm font-bold text-[#0b1f3a] hover:text-[#b47f00]"
+                      className="block truncate text-sm font-bold text-[#0b1f3a] hover:underline hover:decoration-[#f5b301] hover:decoration-2 hover:underline-offset-4"
                     >
                       {p.name}
                     </Link>

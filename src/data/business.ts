@@ -8,6 +8,15 @@ export const BUSINESS = {
   email: 'hasnainjuzer00@gmail.com',
   hoursPlaceholder: 'Mon–Sat · 10:00 AM – 8:00 PM',
   freeShippingThresholdPkr: 4999,
+  // PLACEHOLDER bank details for the client demo: replace with the shop's real account before launch.
+  bank: {
+    bankName: 'Bank name (to be confirmed)',
+    accountTitle: 'Abdullah Bhai & Sons',
+    accountNumber: '0000 0000 0000 0000',
+    iban: 'PK00 XXXX 0000 0000 0000 0000',
+    isPlaceholder: true,
+  },
+  deliveryCities: ['Karachi', 'Hyderabad', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta', 'Sukkur'],
   standardShippingPkr: 350,
   totalDbSkus: 537,
   totalInStockSkus: 362,

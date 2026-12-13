@@ -133,7 +133,7 @@ export default async function GoldProductPage({ params }: { params: Promise<{ sl
             <h2 className="gold-display text-2xl font-extrabold text-[#0b1f3a] uppercase">Related Workshop Tools</h2>
             <Link
               href={`/departments/${product.departmentSlug}`}
-              className="text-sm font-bold text-[#0b1f3a] hover:text-[#b47f00]"
+              className="text-sm font-bold text-[#0b1f3a] hover:underline hover:decoration-[#f5b301] hover:decoration-2 hover:underline-offset-4"
             >
               View All {deptName} →
             </Link>

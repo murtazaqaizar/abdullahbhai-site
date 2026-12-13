@@ -82,7 +82,7 @@ export function GoldQuickViewModal() {
 
           <div className="flex flex-col justify-between gap-4 p-6">
             <div>
-              <div className="text-xs font-bold tracking-wider text-[#b47f00] uppercase">
+              <div className="text-xs font-bold tracking-wider text-[#8a6100] uppercase">
                 {dept?.shortName}
               </div>
               <h2 id="gold-quickview-heading" className="mt-1 text-xl font-extrabold text-[#0b1f3a]">
@@ -215,7 +215,7 @@ export function GoldQuickViewModal() {
               <Link
                 href={`/products/${p.slug}`}
                 onClick={closeQuickView}
-                className="inline-flex items-center justify-center gap-1.5 pt-1 text-xs font-bold text-[#0b1f3a] hover:text-[#b47f00]"
+                className="inline-flex items-center justify-center gap-1.5 pt-1 text-xs font-bold text-[#0b1f3a] hover:underline hover:decoration-[#f5b301] hover:decoration-2 hover:underline-offset-4"
               >
                 <span>Open Full Specifications &amp; Reviews</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

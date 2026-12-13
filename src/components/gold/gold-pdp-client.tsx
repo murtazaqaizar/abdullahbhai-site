@@ -88,7 +88,7 @@ export function GoldPdpBuyBox({ product: p, deptName }: { product: Product; dept
         <div>
           <Link
             href={`/departments/${p.departmentSlug}`}
-            className="text-xs font-extrabold tracking-wider text-[#b47f00] uppercase hover:underline"
+            className="text-xs font-extrabold tracking-wider text-[#8a6100] uppercase hover:underline"
           >
             {deptName}
           </Link>
@@ -307,7 +307,7 @@ export function GoldPdpBuyBox({ product: p, deptName }: { product: Product; dept
               <button
                 type="button"
                 onClick={() => openPickupDrawer(p.code)}
-                className="mt-1 text-xs font-extrabold text-[#0b1f3a] underline underline-offset-2 hover:text-[#b47f00]"
+                className="mt-1 text-xs font-extrabold text-[#0b1f3a] underline underline-offset-2 hover:underline hover:decoration-[#f5b301] hover:decoration-2 hover:underline-offset-4"
               >
                 View Pickup Info →
               </button>

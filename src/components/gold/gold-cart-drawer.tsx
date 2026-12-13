@@ -15,8 +15,6 @@ export function GoldCartDrawer() {
     setCartNote,
     setCartQty,
     removeFromCart,
-    clearCart,
-    showToast,
   } = useStore();
 
   const isOpen = activeDrawer === 'cart';
@@ -34,7 +32,7 @@ export function GoldCartDrawer() {
     return [
       'Assalam o Alaikum, I would like to place an order from Abdullah Bhai & Sons:',
       ...lines,
-      `Estimated Demo Subtotal: ${formatPkr(cartSubtotalPkr)}`,
+      `Subtotal (demo prices): ${formatPkr(cartSubtotalPkr)}`,
       cartNote.trim() ? `Order Note: ${cartNote.trim()}` : '',
       'Please confirm live Serai Road stock & COD / IBFT total.',
     ]
@@ -119,7 +117,7 @@ export function GoldCartDrawer() {
                     <Link
                       href={`/products/${p.slug}`}
                       onClick={closeDrawer}
-                      className="block truncate text-sm font-bold text-[#0b1f3a] hover:text-[#b47f00]"
+                      className="block truncate text-sm font-bold text-[#0b1f3a] hover:underline hover:decoration-[#f5b301] hover:decoration-2 hover:underline-offset-4"
                     >
                       {p.name}
                     </Link>
@@ -165,7 +163,7 @@ export function GoldCartDrawer() {
 
           <div>
             <label htmlFor="gold-cart-note-input" className="mb-1.5 block text-xs font-bold text-[#0b1f3a]">
-              Order / Dispatch Note (Optional)
+              Note for the shop (optional)
             </label>
             <textarea
               id="gold-cart-note-input"
@@ -180,37 +178,39 @@ export function GoldCartDrawer() {
 
         <div className="border-t border-[#e2e8f0] bg-[#f8fafc] px-5 py-4">
           <div className="mb-3 flex items-baseline justify-between">
-            <span className="text-sm font-semibold text-[#475569]">Estimated Demo Subtotal</span>
+            <span className="text-sm font-semibold text-[#475569]">Subtotal (demo prices)</span>
             <span className="tabular text-xl font-extrabold text-[#0b1f3a]">
               {formatPkr(cartSubtotalPkr)}
             </span>
           </div>
           <div className="flex flex-col gap-2">
-            <a
-              href={waLink(waMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="abs-btn inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#15803d] px-4 text-sm font-bold text-white hover:bg-[#166534]"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>Order Entire Cart on WhatsApp</span>
-            </a>
+            {cartItems.length > 0 ? (
+              <Link
+                href="/checkout"
+                onClick={closeDrawer}
+                className="abs-btn inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#f5b301] px-4 text-sm font-extrabold text-[#0b1f3a] hover:bg-[#e0a200]"
+              >
+                Checkout
+              </Link>
+            ) : null}
             <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => showToast('Full COD / IBFT Checkout arrives in Version 4.')}
-                className="abs-btn min-h-[38px] rounded-md border border-[#0b1f3a] bg-[#0b1f3a] px-3 text-xs font-semibold text-white hover:bg-[#152d4e]"
+              <Link
+                href="/cart"
+                onClick={closeDrawer}
+                className="abs-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#0b1f3a] bg-white px-3 text-sm font-bold text-[#0b1f3a] hover:bg-[#f1f5f9]"
               >
-                Checkout (V4 Preview)
-              </button>
-              <button
-                type="button"
-                onClick={clearCart}
-                disabled={cartItems.length === 0}
-                className="abs-btn min-h-[38px] rounded-md border border-[#cbd5e1] bg-white px-3 text-xs font-semibold text-[#475569] disabled:opacity-40"
+                View cart
+              </Link>
+              <a
+                href={waLink(waMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-disabled={cartItems.length === 0}
+                className="abs-btn inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#15803d] px-3 text-sm font-bold text-white hover:bg-[#166534] aria-disabled:pointer-events-none aria-disabled:opacity-40"
               >
-                Clear Cart
-              </button>
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
             </div>
           </div>
         </div>
